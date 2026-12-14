@@ -1,0 +1,8 @@
+userManager\Main.class
+userManager\MongoUserRepository.class
+userManager\UserManager.class
+userManager\ReportManager.class
+userManager\UserValidator.class
+userManager\EmailService.class
+userManager\UserRepository.class
+userManager\MySQLUserRepository.class
