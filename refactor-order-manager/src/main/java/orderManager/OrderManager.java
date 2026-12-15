@@ -4,10 +4,12 @@ public class OrderManager {
 
     private final InventoryService inventoryService;
     private final OrderValidator orderValidator;
+    private final PaymentServiceFactory paymentServiceFactory;
 
-    public OrderManager(InventoryService inventoryService, OrderValidator orderValidator) {
+    public OrderManager(InventoryService inventoryService, OrderValidator orderValidator, PaymentServiceFactory paymentServiceFactory) {
         this.inventoryService = inventoryService;
         this.orderValidator = orderValidator;
+        this.paymentServiceFactory = paymentServiceFactory;
     }
 
     public void processOrder(Order order) {
@@ -34,16 +36,9 @@ public class OrderManager {
             System.out.println("Shipping cost: 9.99");
         }
 
-        if (order.getPaymentMethod().equalsIgnoreCase("CARD")) {
-            System.out.println("Processing card payment...");
-        } else if (order.getPaymentMethod().equalsIgnoreCase("PAYPAL")) {
-            System.out.println("Processing PayPal payment...");
-        } else if (order.getPaymentMethod().equalsIgnoreCase("TRANSFER")) {
-            System.out.println("Processing bank transfer...");
-        } else {
-            System.out.println("Invalid payment method");
-            return;
-        }
+        PaymentService paymentService =
+        paymentServiceFactory.getPaymentService(order.getPaymentMethod());
+        paymentService.processPayment(total);
 
         this.inventoryService.reduceStock(order.getProductName(), order.getQuantity());
 
