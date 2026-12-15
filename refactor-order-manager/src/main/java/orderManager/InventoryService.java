@@ -1,5 +1,4 @@
-package main.java.orderManager;
-
+package orderManager;
 public interface InventoryService {
     int getStock(String productName);
     boolean hasStock(String productName, int quantity);

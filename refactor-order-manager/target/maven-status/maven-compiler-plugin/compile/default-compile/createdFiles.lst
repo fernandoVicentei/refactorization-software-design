@@ -1,1 +1,5 @@
+orderManager\InventoryService.class
+orderManager\InMemoryInventoryService.class
+orderManager\Order.class
+orderManager\OrderValidator.class
 orderManager\OrderManager.class

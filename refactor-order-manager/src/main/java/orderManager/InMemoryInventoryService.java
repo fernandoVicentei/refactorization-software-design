@@ -1,4 +1,4 @@
-package main.java.orderManager;
+package orderManager;
 
 import java.util.HashMap;
 import java.util.Map;
