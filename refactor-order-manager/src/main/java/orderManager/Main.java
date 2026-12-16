@@ -7,12 +7,14 @@ public class Main {
         OrderValidator orderValidator = new OrderValidator(inventoryService);
         PaymentServiceFactory paymentServiceFactory = new PaymentServiceFactory();
         OrderRepository orderRepository = new InMemoryOrderRepository();
-        
+        NotificationService notificationService = new EmailNotificationService();
+
         OrderManager orderManager = new OrderManager(
                 inventoryService,
                 orderValidator,
                 paymentServiceFactory,
-                orderRepository
+                orderRepository,
+                notificationService
         );
         Order order = new Order(
                 "Fernando",
