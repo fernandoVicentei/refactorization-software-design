@@ -5,11 +5,13 @@ public class OrderManager {
     private final InventoryService inventoryService;
     private final OrderValidator orderValidator;
     private final PaymentServiceFactory paymentServiceFactory;
+    private final OrderRepository orderRepository;
 
-    public OrderManager(InventoryService inventoryService, OrderValidator orderValidator, PaymentServiceFactory paymentServiceFactory) {
+    public OrderManager(InventoryService inventoryService, OrderValidator orderValidator, PaymentServiceFactory paymentServiceFactory, OrderRepository orderRepository) {
         this.inventoryService = inventoryService;
         this.orderValidator = orderValidator;
         this.paymentServiceFactory = paymentServiceFactory;
+        this.orderRepository = orderRepository;
     }
 
     public void processOrder(Order order) {
@@ -42,7 +44,7 @@ public class OrderManager {
 
         this.inventoryService.reduceStock(order.getProductName(), order.getQuantity());
 
-        System.out.println("Saving order to database...");
+        orderRepository.saveOrder(order);
         System.out.println("Sending confirmation email to " + order.getCustomerEmail());
         System.out.println("Generating invoice...");
         System.out.println("Order completed for " + order.getCustomerName());

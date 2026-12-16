@@ -1,5 +1,10 @@
+orderManager\Main.class
+orderManager\PaymentService.class
+orderManager\PayPalPayment.class
+orderManager\OrderManager.class
+orderManager\TransferPayment.class
 orderManager\InventoryService.class
 orderManager\InMemoryInventoryService.class
 orderManager\Order.class
 orderManager\OrderValidator.class
-orderManager\OrderManager.class
+orderManager\PaymentServiceFactory.class
