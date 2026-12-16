@@ -7,13 +7,15 @@ public class OrderManager {
     private final PaymentServiceFactory paymentServiceFactory;
     private final OrderRepository orderRepository;
     private final NotificationService notificationService;
+    private final InvoiceService invoiceService;
 
-    public OrderManager(InventoryService inventoryService, OrderValidator orderValidator, PaymentServiceFactory paymentServiceFactory, OrderRepository orderRepository, NotificationService notificationService) {
+    public OrderManager(InventoryService inventoryService, OrderValidator orderValidator, PaymentServiceFactory paymentServiceFactory, OrderRepository orderRepository, NotificationService notificationService, InvoiceService invoiceService) {
         this.inventoryService = inventoryService;
         this.orderValidator = orderValidator;
         this.paymentServiceFactory = paymentServiceFactory;
         this.orderRepository = orderRepository;
         this.notificationService = notificationService;
+        this.invoiceService = invoiceService;
     }
 
     public void processOrder(Order order) {
@@ -48,7 +50,9 @@ public class OrderManager {
 
         orderRepository.saveOrder(order);
         notificationService.sendOrderConfirmation(order);
-        System.out.println("Generating invoice...");
+        invoiceService.generateInvoice(order, total);
+
+
         System.out.println("Order completed for " + order.getCustomerName());
         System.out.println("Final amount: " + total);
     }

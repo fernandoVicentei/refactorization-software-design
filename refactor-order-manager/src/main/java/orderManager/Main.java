@@ -8,13 +8,15 @@ public class Main {
         PaymentServiceFactory paymentServiceFactory = new PaymentServiceFactory();
         OrderRepository orderRepository = new InMemoryOrderRepository();
         NotificationService notificationService = new EmailNotificationService();
+        InvoiceService invoiceService = new InvoiceGenerator();
 
         OrderManager orderManager = new OrderManager(
                 inventoryService,
                 orderValidator,
                 paymentServiceFactory,
                 orderRepository,
-                notificationService
+                notificationService,
+                invoiceService
         );
         Order order = new Order(
                 "Fernando",
