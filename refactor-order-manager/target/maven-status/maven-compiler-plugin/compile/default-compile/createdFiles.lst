@@ -5,10 +5,14 @@ orderManager\TransferPayment.class
 orderManager\InMemoryInventoryService.class
 orderManager\Order.class
 orderManager\OrderValidator.class
+orderManager\OrderPricingService.class
 orderManager\PaymentServiceFactory.class
 orderManager\InMemoryOrderRepository.class
 orderManager\PaymentService.class
+orderManager\InvoiceGenerator.class
+orderManager\InvoiceService.class
 orderManager\InventoryService.class
 orderManager\EmailNotificationService.class
 orderManager\NotificationService.class
+orderManager\OrderPrice.class
 orderManager\OrderRepository.class

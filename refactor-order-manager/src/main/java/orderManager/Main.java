@@ -9,6 +9,7 @@ public class Main {
         OrderRepository orderRepository = new InMemoryOrderRepository();
         NotificationService notificationService = new EmailNotificationService();
         InvoiceService invoiceService = new InvoiceGenerator();
+        OrderPricingService orderPricingService = new OrderPricingService();
 
         OrderManager orderManager = new OrderManager(
                 inventoryService,
@@ -16,7 +17,8 @@ public class Main {
                 paymentServiceFactory,
                 orderRepository,
                 notificationService,
-                invoiceService
+                invoiceService,
+                orderPricingService
         );
         Order order = new Order(
                 "Fernando",
