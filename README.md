@@ -49,7 +49,7 @@ refactorization-software-design/
 │   ├── pom.xml
 │   └── README.md
 │
-├── clean-code-refactoring/
+├── refactor-order-manager/
 │   ├── src/
 │   ├── pom.xml
 │   └── README.md
