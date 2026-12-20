@@ -28,11 +28,35 @@ public class OrderManager {
 
         OrderPrice orderPrice = this.orderPricingService.calculatePrice(order);
         PaymentService paymentService = this.paymentServiceFactory.getPaymentService(order.getPaymentMethod());
-        paymentService.processPayment(orderPrice.getTotal());
+        PaymentResult paymentResult = paymentService.processPayment(orderPrice.getTotal());
+
+        if (!paymentResult.isSuccess()) {
+            System.out.println("Payment failed for order: " + paymentResult.getTransactionId());
+            return;
+        }
+
+        String transactionId = paymentResult.getTransactionId();
 
         this.inventoryService.reduceStock(order.getProductName(), order.getQuantity());
 
-        orderRepository.saveOrder(order);
+        try {
+            orderRepository.saveOrder(order);
+        } catch (OrderPersistenceException e) {
+            System.out.println("Order persistence failed: " + e.getMessage());
+            boolean inventoryRestored = this.inventoryService.restoreStock(
+                    order.getProductName(),
+                    order.getQuantity()
+            );
+            if (!inventoryRestored) {
+                System.out.println("WARNING: Inventory restoration failed.");
+            }
+            boolean paymentRefunded = paymentService.refundPayment(transactionId);
+            if (!paymentRefunded) {
+                System.out.println("WARNING: Payment refund failed. Manual intervention required.");
+            }
+            throw e;
+        }
+
         notificationService.sendOrderConfirmation(order);
         invoiceService.generateInvoice(order, orderPrice.getTotal());
 
@@ -40,19 +64,5 @@ public class OrderManager {
         System.out.println("Order completed for " + order.getCustomerName());
         System.out.println("Final amount: " + orderPrice.getTotal());
 
-    }
-
-    public void printOrderSummary(
-            String customerName,
-            String productName,
-            int quantity,
-            double unitPrice) {
-
-        double subtotal = unitPrice * quantity;
-
-        System.out.println("Customer: " + customerName);
-        System.out.println("Product: " + productName);
-        System.out.println("Quantity: " + quantity);
-        System.out.println("Subtotal: " + subtotal);
     }
 }

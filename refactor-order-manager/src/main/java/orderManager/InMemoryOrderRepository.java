@@ -8,8 +8,14 @@ public class InMemoryOrderRepository implements OrderRepository {
     
     @Override
     public void saveOrder(Order order) {
-        orders.add(order);
-        System.out.println("Saving order to database...");
+        
+        try {
+            orders.add(order);
+            System.out.println("Saving order to database...");
+        } catch (Exception e) {
+            throw new OrderPersistenceException("Failed to save order: " + order, e);
+        }
+        
     }
     
 }

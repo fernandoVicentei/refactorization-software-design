@@ -1,6 +1,7 @@
 orderManager\Main.class
 orderManager\PayPalPayment.class
 orderManager\OrderManager.class
+orderManager\PaymentResult.class
 orderManager\TransferPayment.class
 orderManager\InMemoryInventoryService.class
 orderManager\Order.class
@@ -14,5 +15,6 @@ orderManager\InvoiceService.class
 orderManager\InventoryService.class
 orderManager\EmailNotificationService.class
 orderManager\NotificationService.class
+orderManager\OrderPersistenceException.class
 orderManager\OrderPrice.class
 orderManager\OrderRepository.class

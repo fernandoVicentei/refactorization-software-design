@@ -1,5 +1,7 @@
 package orderManager;
 
 public interface PaymentService {
-    void processPayment(double amount);
+    PaymentResult processPayment(double amount);
+
+    boolean refundPayment(String transactionId);
 }
